@@ -4,14 +4,11 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 repositories {
     google()
     mavenCentral()
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }
 
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    id("org.jetbrains.compose") version "1.9.3"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.2.21"
 }
 
 android {
@@ -35,10 +32,7 @@ android {
         }
     }
 
-    buildFeatures {
-        compose = true
-        buildConfig = true
-    }
+    buildFeatures.buildConfig = true
 }
 
 androidComponents.onVariants { variant ->
@@ -61,6 +55,5 @@ androidComponents.onVariants { variant ->
 }
 
 dependencies {
-    implementation(compose.foundation)
-    implementation("androidx.activity:activity-compose:1.12.2")
+    implementation("androidx.activity:activity:1.12.2")
 }
